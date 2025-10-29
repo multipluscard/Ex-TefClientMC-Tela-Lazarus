@@ -1,0 +1,596 @@
+object FormPrincipal: TFormPrincipal
+  Left = 2025
+  Height = 724
+  Top = 91
+  Width = 743
+  BorderIcons = [biSystemMenu, biMinimize]
+  BorderStyle = bsSingle
+  Caption = 'Exemplo DLL - Lazarus'
+  ClientHeight = 724
+  ClientWidth = 743
+  DesignTimePPI = 120
+  Font.CharSet = ANSI_CHARSET
+  Font.Height = -18
+  Font.Pitch = fpVariable
+  Font.Quality = fqDraft
+  Position = poScreenCenter
+  LCLVersion = '4.0.0.4'
+  OnCreate = FormCreate
+  object Panel: TPanel
+    Left = 8
+    Height = 272
+    Top = 8
+    Width = 728
+    BorderStyle = bsSingle
+    ClientHeight = 268
+    ClientWidth = 724
+    TabOrder = 0
+    object lbSCnpjCliente: TLabel
+      Left = 48
+      Height = 25
+      Top = 8
+      Width = 97
+      Caption = 'CNPJ Cliente'
+    end
+    object lbSCnpjParceiro: TLabel
+      Left = 240
+      Height = 25
+      Top = 8
+      Width = 106
+      Caption = 'CNPJ Parceiro'
+    end
+    object lbDValor: TLabel
+      Left = 552
+      Height = 25
+      Top = 8
+      Width = 89
+      Caption = 'Valor (0,00)'
+    end
+    object lbIParcela: TLabel
+      Left = 432
+      Height = 25
+      Top = 8
+      Width = 54
+      Caption = 'Parcela'
+    end
+    object txtSCnpjCliente: TEdit
+      Left = 48
+      Height = 33
+      Top = 40
+      Width = 176
+      TabOrder = 0
+    end
+    object txtSCnpjParceiro: TEdit
+      Left = 240
+      Height = 33
+      Top = 40
+      Width = 176
+      TabOrder = 1
+    end
+    object txtDValor: TEdit
+      Left = 552
+      Height = 33
+      Top = 40
+      Width = 112
+      TabOrder = 3
+    end
+    object txtIParcela: TEdit
+      Left = 432
+      Height = 33
+      Top = 40
+      Width = 100
+      TabOrder = 2
+    end
+    object lbICupom: TLabel
+      Left = 48
+      Height = 25
+      Top = 88
+      Width = 59
+      Caption = 'Cupom'
+    end
+    object txtICupom: TEdit
+      Left = 48
+      Height = 33
+      Top = 120
+      Width = 100
+      TabOrder = 4
+    end
+    object rbConfirmarVendas: TRadioButton
+      Left = 288
+      Height = 29
+      Top = 200
+      Width = 155
+      Caption = 'Confirmar Venda'
+      TabOrder = 9
+      OnClick = rbConfirmarVendasClick
+    end
+    object rbDesfazerVendas: TRadioButton
+      Left = 477
+      Height = 29
+      Top = 200
+      Width = 144
+      Caption = 'Desfazer Venda'
+      TabOrder = 10
+      OnClick = rbDesfazerVendasClick
+    end
+    object txtSControle: TEdit
+      Left = 168
+      Height = 33
+      Top = 120
+      Width = 159
+      TabOrder = 5
+    end
+    object lbSControle: TLabel
+      Left = 168
+      Height = 25
+      Top = 88
+      Width = 149
+      Caption = 'Controle (Cancelar)'
+    end
+    object txtSNsu: TEdit
+      Left = 344
+      Height = 33
+      Top = 120
+      Width = 159
+      TabOrder = 6
+    end
+    object lbSNsu: TLabel
+      Left = 344
+      Height = 25
+      Top = 88
+      Width = 100
+      Caption = 'Nsu (Reimp.)'
+    end
+    object lbILeitor: TLabel
+      Left = 520
+      Height = 25
+      Top = 88
+      Width = 44
+      Caption = 'Leitor'
+    end
+    object cbILeitor: TComboBox
+      Left = 520
+      Height = 33
+      Top = 120
+      Width = 144
+      ItemHeight = 25
+      ItemIndex = 0
+      Items.Strings = (
+        'Default'
+        'Pinpad'
+        'SmartPOS'
+      )
+      ReadOnly = True
+      TabOrder = 7
+      Text = 'Default'
+    end
+    object txtData: TEdit
+      Left = 48
+      Height = 33
+      Top = 200
+      Width = 169
+      TabOrder = 8
+    end
+    object lbData: TLabel
+      Left = 48
+      Height = 25
+      Top = 168
+      Width = 160
+      Caption = 'Data (Reimp. Direto)'
+    end
+  end
+  object tabOperacoes: TPageControl
+    Left = 8
+    Height = 412
+    Top = 304
+    Width = 728
+    ActivePage = tabCartoes
+    Anchors = [akTop, akLeft, akBottom]
+    TabIndex = 0
+    TabOrder = 1
+    object tabCartoes: TTabSheet
+      Caption = 'Cartões'
+      ClientHeight = 374
+      ClientWidth = 720
+      object tabModalidadesCartoes: TPageControl
+        Left = 0
+        Height = 374
+        Top = 0
+        Width = 720
+        ActivePage = tabCredito
+        Align = alClient
+        TabIndex = 0
+        TabOrder = 0
+        object tabCredito: TTabSheet
+          Caption = 'Crédito'
+          ClientHeight = 336
+          ClientWidth = 712
+          object btnCredito: TButton
+            Left = 88
+            Height = 56
+            Top = 16
+            Width = 224
+            Caption = 'Crédito'
+            TabOrder = 0
+            OnClick = btnCreditoClick
+          end
+          object btnCreditoParcLoja: TButton
+            Left = 400
+            Height = 56
+            Top = 16
+            Width = 224
+            Caption = 'Crédito Parcelado Loja'
+            TabOrder = 1
+            OnClick = btnCreditoParcLojaClick
+          end
+          object btnCreditoAVista: TButton
+            Left = 88
+            Height = 56
+            Top = 96
+            Width = 224
+            Caption = 'Crédito a Vista'
+            TabOrder = 2
+            OnClick = btnCreditoAVistaClick
+          end
+          object btnCreditoParcAdm: TButton
+            Left = 400
+            Height = 56
+            Top = 96
+            Width = 224
+            Caption = 'Crédito Parcelado Adm'
+            TabOrder = 3
+            OnClick = btnCreditoParcAdmClick
+          end
+        end
+        object tabDebito: TTabSheet
+          Caption = 'Débito'
+          ClientHeight = 336
+          ClientWidth = 712
+          object btnDebitoAVista: TButton
+            Left = 400
+            Height = 56
+            Top = 16
+            Width = 224
+            Caption = 'Débito a Vista'
+            TabOrder = 1
+            OnClick = btnDebitoAVistaClick
+          end
+          object btnDebito: TButton
+            Left = 88
+            Height = 56
+            Top = 16
+            Width = 224
+            Caption = 'Débito'
+            TabOrder = 0
+            OnClick = btnDebitoClick
+          end
+        end
+        object tabGenerica: TTabSheet
+          Caption = 'Genérica'
+          ClientHeight = 336
+          ClientWidth = 712
+          object btnVendaGenerica: TButton
+            Left = 88
+            Height = 56
+            Top = 16
+            Width = 224
+            Caption = 'Venda Genérica'
+            TabOrder = 0
+            OnClick = btnVendaGenericaClick
+          end
+        end
+        object tabPrivateLabel: TTabSheet
+          Caption = 'Private Label'
+          ClientHeight = 336
+          ClientWidth = 712
+          object btnPrivateLabel: TButton
+            Left = 88
+            Height = 56
+            Top = 16
+            Width = 224
+            Caption = 'Private Label'
+            TabOrder = 0
+            OnClick = btnPrivateLabelClick
+          end
+        end
+        object tabFrotaCompleto: TTabSheet
+          Caption = 'Frota Completo'
+          ClientHeight = 336
+          ClientWidth = 712
+          object btnFrotaCompleto: TButton
+            Left = 88
+            Height = 56
+            Top = 16
+            Width = 224
+            Caption = 'Frota Completo'
+            TabOrder = 0
+            OnClick = btnFrotaCompletoClick
+          end
+          object txtSKm: TEdit
+            Left = 88
+            Height = 33
+            Top = 128
+            Width = 100
+            TabOrder = 1
+          end
+          object lbSKm: TLabel
+            Left = 88
+            Height = 25
+            Top = 96
+            Width = 26
+            Caption = 'Km'
+          end
+          object txtSPlaca: TEdit
+            Left = 216
+            Height = 33
+            Top = 128
+            Width = 100
+            TabOrder = 2
+          end
+          object txtSMatricula: TEdit
+            Left = 344
+            Height = 33
+            Top = 128
+            Width = 100
+            TabOrder = 3
+          end
+          object lbSMatricula: TLabel
+            Left = 344
+            Height = 25
+            Top = 96
+            Width = 72
+            Caption = 'Matricula'
+          end
+          object txtQtdeItens: TEdit
+            Left = 472
+            Height = 33
+            Top = 128
+            Width = 100
+            TabOrder = 4
+          end
+          object lbQtdeItens: TLabel
+            Left = 472
+            Height = 25
+            Top = 96
+            Width = 83
+            Caption = 'Qtde Itens'
+          end
+          object txtSItens: TEdit
+            Left = 88
+            Height = 33
+            Top = 208
+            Width = 484
+            TabOrder = 5
+          end
+          object lbSItens: TLabel
+            Left = 88
+            Height = 25
+            Top = 176
+            Width = 38
+            Caption = 'Itens'
+          end
+          object lbSPlaca: TLabel
+            Left = 216
+            Height = 25
+            Top = 96
+            Width = 40
+            Caption = 'Placa'
+          end
+        end
+      end
+    end
+    object tabLinkDePagamento: TTabSheet
+      Caption = 'Link Pagamento'
+      ClientHeight = 374
+      ClientWidth = 720
+      object tabModalidadesLinkDePagamento: TPageControl
+        Left = 0
+        Height = 374
+        Top = 0
+        Width = 720
+        ActivePage = tabGerarLinkPagamento
+        Align = alClient
+        TabIndex = 0
+        TabOrder = 0
+        object tabGerarLinkPagamento: TTabSheet
+          Caption = 'Gerar Link'
+          ClientHeight = 336
+          ClientWidth = 712
+          object btnGerarLink: TButton
+            Left = 88
+            Height = 56
+            Top = 16
+            Width = 224
+            Caption = 'Gerar Link'
+            TabOrder = 0
+            OnClick = btnGerarLinkClick
+          end
+          object lbQtdeItensLink: TLabel
+            Left = 88
+            Height = 25
+            Top = 96
+            Width = 83
+            Caption = 'Qtde Itens'
+          end
+          object txtQtdeItensLink: TEdit
+            Left = 88
+            Height = 33
+            Top = 128
+            Width = 100
+            TabOrder = 1
+          end
+          object txtSItensLink: TEdit
+            Left = 88
+            Height = 33
+            Top = 208
+            Width = 484
+            TabOrder = 2
+          end
+          object lbSTelefone: TLabel
+            Left = 88
+            Height = 25
+            Top = 256
+            Width = 65
+            Caption = 'Telefone'
+          end
+          object txtSTelefone: TEdit
+            Left = 88
+            Height = 33
+            Top = 288
+            Width = 120
+            TabOrder = 3
+          end
+          object lbSItensLink: TLabel
+            Left = 88
+            Height = 25
+            Top = 176
+            Width = 38
+            Caption = 'Itens'
+          end
+          object lbSTexto: TLabel
+            Left = 224
+            Height = 25
+            Top = 256
+            Width = 41
+            Caption = 'Texto'
+          end
+          object txtSTexto: TEdit
+            Left = 232
+            Height = 33
+            Top = 288
+            Width = 340
+            TabOrder = 4
+          end
+        end
+        object tabAdmLinkDePagamento: TTabSheet
+          Caption = 'Administração'
+          ClientHeight = 336
+          ClientWidth = 712
+          object btnListarLink: TButton
+            Left = 88
+            Height = 56
+            Top = 16
+            Width = 224
+            Caption = 'Listar Link'
+            TabOrder = 0
+            OnClick = btnListarLinkClick
+          end
+          object btnManutencaoLink: TButton
+            Left = 400
+            Height = 56
+            Top = 16
+            Width = 224
+            Caption = 'Manutencao Link'
+            TabOrder = 1
+            OnClick = btnManutencaoLinkClick
+          end
+        end
+      end
+    end
+    object tabPIX: TTabSheet
+      Caption = 'PIX'
+      ClientHeight = 374
+      ClientWidth = 720
+      object btnPIX: TButton
+        Left = 88
+        Height = 56
+        Top = 16
+        Width = 224
+        Caption = 'PIX'
+        ParentShowHint = False
+        TabOrder = 0
+        OnClick = btnPIXClick
+      end
+    end
+    object tabRecargaCelular: TTabSheet
+      Caption = 'Recarga Celular'
+      ClientHeight = 374
+      ClientWidth = 720
+      object btnRecargaCelular: TButton
+        Left = 88
+        Height = 56
+        Top = 16
+        Width = 224
+        Caption = 'Recarga de Celular'
+        ParentShowHint = False
+        TabOrder = 0
+        OnClick = btnRecargaCelularClick
+      end
+    end
+    object tabParceleMais: TTabSheet
+      Caption = 'Parcele Mais'
+      ClientHeight = 374
+      ClientWidth = 720
+      object btnParceleMais: TButton
+        Left = 88
+        Height = 56
+        Top = 16
+        Width = 224
+        Caption = 'Parcele Mais'
+        ParentShowHint = False
+        TabOrder = 0
+        OnClick = btnParceleMaisClick
+      end
+    end
+    object tabAdministracao: TTabSheet
+      Caption = 'ADM'
+      ClientHeight = 374
+      ClientWidth = 720
+      object btnReimpressao: TButton
+        Left = 88
+        Height = 56
+        Top = 16
+        Width = 224
+        Caption = 'Reimpressão'
+        ParentShowHint = False
+        TabOrder = 0
+        OnClick = btnReimpressaoClick
+      end
+      object btnCancelamento: TButton
+        Left = 400
+        Height = 56
+        Top = 16
+        Width = 224
+        Caption = 'Cancelamento'
+        TabOrder = 1
+        OnClick = btnCancelamentoClick
+      end
+      object btnReimpressaoDireto: TButton
+        Left = 88
+        Height = 56
+        Top = 96
+        Width = 224
+        Caption = 'Reimpressão Direto'
+        TabOrder = 2
+        OnClick = btnReimpressaoDiretoClick
+      end
+      object btnAtv: TButton
+        Left = 400
+        Height = 56
+        Top = 96
+        Width = 224
+        Caption = 'ATV'
+        TabOrder = 3
+        OnClick = btnAtvClick
+      end
+      object btnRelatorio: TButton
+        Left = 400
+        Height = 56
+        Top = 176
+        Width = 224
+        Caption = 'Relatório de Vendas'
+        TabOrder = 5
+        OnClick = btnRelatorioClick
+      end
+      object btnAdm: TButton
+        Left = 88
+        Height = 56
+        Top = 176
+        Width = 224
+        Caption = 'ADM'
+        TabOrder = 4
+        OnClick = btnAdmClick
+      end
+    end
+  end
+end

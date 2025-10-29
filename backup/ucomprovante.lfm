@@ -1,0 +1,34 @@
+object FormComprovante: TFormComprovante
+  Left = 1373
+  Height = 578
+  Top = 207
+  Width = 394
+  Caption = 'Comprovante - Lazarus'
+  ClientHeight = 578
+  ClientWidth = 394
+  DesignTimePPI = 120
+  Font.CharSet = ANSI_CHARSET
+  Font.Height = -18
+  Font.Pitch = fpVariable
+  Font.Quality = fqDraft
+  Position = poOwnerFormCenter
+  LCLVersion = '4.0.0.4'
+  object memoMensagem: TMemo
+    Left = 0
+    Height = 578
+    Top = 0
+    Width = 394
+    Align = alClient
+    Font.CharSet = ANSI_CHARSET
+    Font.Height = -18
+    Font.Pitch = fpVariable
+    Font.Quality = fqDraft
+    Lines.Strings = (
+      'memoMensagem'
+    )
+    ParentFont = False
+    ScrollBars = ssBoth
+    TabOrder = 0
+    WordWrap = False
+  end
+end
